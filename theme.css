@@ -1,0 +1,182 @@
+/* Professional + elegant visual theme overrides */
+
+:root {
+  --bg-1: #0b1220;
+  --bg-2: #0f1b33;
+  --brand-1: #ed6b1f; /* naranja */
+  --brand-2: #0056b3; /* azul */
+  --text: #f5f7fb;
+  --text-dim: #c7cfdb;
+  --white: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-bg-hover: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.16);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Conserva los colores originales de la empresa */
+  background: linear-gradient(0deg, #c95919, #ff5e00, #00438a, #0056b3);
+  color: var(--text);
+  padding: 28px 20px;
+  overflow-x: hidden;
+}
+
+.container { max-width: 560px; }
+
+.head__section { color: var(--text); }
+.head__section { position: relative; }
+.head__section > * { position: relative; z-index: 1; }
+.head__section::before{
+  content:"";
+  position:absolute; left:50%; transform:translateX(-50%);
+  top:-28px; width:min(600px, 92vw); height:240px;
+  background: radial-gradient(closest-side, rgba(255,255,255,0.28), rgba(255,255,255,0) 72%);
+  pointer-events:none; z-index:0; filter: blur(4px);
+}
+.head__section img {
+  width: min(320px, 78%);
+  background-color: transparent; /* evita doble caja y se ve más limpio */
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+.logo-card{
+  display:inline-block;
+  position: relative;
+  isolation: isolate;
+  padding: 6px 8px;
+  border-radius: 18px;
+  /* Sin fondo ni borde visibles para que no parezca un contenedor */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.logo-card::before{
+  content: "";
+  position: absolute;
+  inset: -36px -44px; /* halo mucho más amplio alrededor del logo */
+  border-radius: inherit;
+  /* Halo radial cálido (naranja corporativo) que se desvanece */
+  background:
+    radial-gradient(#ffa600, rgba(255,210,160,0.24) 32%, rgba(255, 138, 4, 0.788) 72%
+    );
+  filter: blur(18px);
+  mix-blend-mode: screen; /* mezcla cálida sobre el fondo azul */
+  pointer-events: none;
+  z-index: 0;
+}
+.logo-card::after{
+  content: "";
+  position: absolute;
+  inset: -42px -48px;
+  border-radius: inherit;
+  background: repeating-conic-gradient(
+              from -8deg,
+            #ff7f35 0deg,
+             #ff5e00 6deg,
+              rgb(20, 16, 11) 12deg
+            );
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(closest-side, #fff 40%, rgba(255,255,255,0.55) 65%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #fff 40%, rgba(255,255,255,0.55) 65%, transparent 100%);
+}
+.logo-card img{
+  display:block;
+  position: relative;
+  z-index: 1;
+  width: min(320px, 78vw);
+  height:auto;
+  object-fit: contain;
+  /* Logo más nítido y con sombra suave sin caja visible */
+  filter: saturate(1.12) contrast(1.12) brightness(1.04) drop-shadow(0 14px 28px rgba(0,0,0,0.28));
+}
+.head__section h1 { text-shadow: 0 1px 1px rgba(0,0,0,0.25); }
+.head__section h1 {
+  margin-top: 0.85rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.head__section p {
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
+  color: var(--text-dim);
+}
+
+.social__links ul { margin-top: 1.2rem; }
+.social__links ul li {
+  margin: 0.9rem 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.20);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.social__links ul li:hover {
+  background: var(--card-bg-hover);
+  border-color: rgba(255,255,255,0.28);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+}
+.social__links ul li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text);
+  font-size: 1.02rem;
+}
+.social__links ul li a i {
+  height: 44px; width: 44px; min-width: 44px;
+  border-radius: 50%; font-size: 1.25rem; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 6px 14px rgba(0,0,0,0.25);
+}
+.social__links ul li a span { font-weight: 600; letter-spacing: 0.2px; }
+.social__links ul li::after { content: '›'; font-size: 1.4rem; color: var(--text-dim); }
+
+/* Brand icon backgrounds */
+.social__links i.fa-instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+.social__links i.fa-facebook-f { background: #1877F2; }
+.social__links i.fa-tiktok { background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 6px 14px rgba(0,0,0,0.35); }
+.social__links i.fa-youtube { background: #FF0033; }
+
+@media only screen and (max-width: 549px) {
+  .container { width: min(92vw, 560px); }
+  .logo-card img { width: min(64vw, 360px); }
+}
+
+/* Override chevron content to avoid encoding issues */
+.social__links ul li::after { content: "\203A"; }
+
+/* === Warm orange-only halo override (no grays) === */
+.logo-card::before{
+  /* keep position/inset/border-radius from earlier; only override the glow */
+  background:
+    radial-gradient(40% 34% at 42% 48%,
+      rgba(255,255,255,0.95) 0%,
+      rgba(255,243,210,0.78) 18%,
+      rgba(255,228,170,0.52) 36%,
+      rgba(255,206,130,0.30) 56%,
+      rgba(255,176,90,0.18) 74%,
+      rgba(255,146,60,0.10) 86%,
+      rgba(255,146,60,0.00) 100%),
+    radial-gradient(160% 135% at 45% 46%,
+      rgba(255,178,70,0.30) 0%,
+      rgba(255,152,56,0.18) 44%,
+      rgba(255,132,40,0.10) 68%,
+      rgba(255,120,32,0.06) 86%,
+      rgba(255,120,32,0.00) 100%);
+  filter: blur(14px);
+}
